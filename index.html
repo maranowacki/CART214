@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Garden Hop Cards</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+
+:root{color-scheme:light;
+ --bg:#fdf5df;--ink:#2f4a1c;--soft:#5d6f45;
+ --panel:#fffbee;--frame:#5b7a1f;--sky:#cdeef0;--hill1:#b8dc7a;--hill2:#8cc04a;--grass:#74ad37;
+ --cream:#fdf9ea;--cardInk:#2f3a1c;--olive:#5b7a1f;--leaf:#7fb13c;--sun:#f6b72c;--orange:#ec8628;
+ --g:#8a5a2b;--gr:#4f8a24;--a:#2f9aa3;--r:#e07f1c}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg) radial-gradient(circle,#f3e2b4 2.2px,transparent 2.8px) 0 0/30px 30px;color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1180px;margin:0 auto;padding:clamp(10px,2vw,24px) max(4vw,16px) 40px}
+h1,h2,h3,.fred{font-family:Fredoka,Nunito,sans-serif}
+header{position:relative;text-align:center;padding:clamp(30px,5vw,54px) 16px 0;background:var(--sky);overflow:hidden}
+header .inner{position:relative;z-index:2;padding-bottom:clamp(70px,9vw,110px)}
+.hills{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:clamp(80px,11vw,140px);z-index:1;display:block}
+.cloud{position:absolute;fill:#fff;z-index:1}
+.c1{width:150px;left:4%;top:22px}.c2{width:110px;right:6%;top:64px}.c3{width:90px;left:24%;top:110px;opacity:.85}
+.sun{position:absolute;right:16%;top:18px;width:74px;z-index:1}
+@media(max-width:700px){.c3{display:none}.sun{right:4%;top:8px;width:54px}.c1{width:100px;left:-10px}.c2{width:80px}}
+@media(prefers-reduced-motion:no-preference){.c1{animation:drift 14s ease-in-out infinite alternate}.c2{animation:drift 18s ease-in-out infinite alternate-reverse}.c3{animation:drift 22s ease-in-out infinite alternate}}
+@keyframes drift{to{transform:translateX(34px)}}
+header .pill{display:inline-flex;align-items:center;gap:10px;font:600 15px/1 Fredoka,sans-serif;color:var(--olive)}
+header .pill i{width:22px;height:4px;border-radius:4px;background:var(--leaf)}
+header .pill b{width:7px;height:7px;border-radius:50%;background:var(--orange)}
+h1{font-weight:700;font-size:clamp(42px,8vw,68px);line-height:1;margin:10px 0 8px;letter-spacing:-.01em}
+.lede{margin:0 auto;max-width:52ch;color:var(--soft);font-size:18px}
+.kids{margin:4px auto 0;max-width:48ch;color:var(--soft);font-size:17px}
+.kids span{display:block;width:max-content;max-width:100%;margin:0 auto 8px;font:600 16px/1 Fredoka,sans-serif;color:#fff;background:#b85a10;padding:8px 16px;border-radius:99px}
+.spark{position:absolute;fill:var(--sun)}
+.s1{left:12%;top:140px;width:26px;z-index:2}.s2{right:28%;top:120px;width:20px;fill:var(--orange);z-index:2}.s3{left:30%;top:40px;width:14px;z-index:2}.s4{right:9%;top:150px;width:24px;z-index:2}
+@media(max-width:600px){.s3,.s4{display:none}}
+@media(prefers-reduced-motion:no-preference){.spark{animation:tw 3.6s ease-in-out infinite}.s2{animation-delay:1.2s}.s3{animation-delay:.6s}.s4{animation-delay:2s}}
+@keyframes tw{50%{transform:scale(.7) rotate(15deg);opacity:.7}}
+.chooser{text-align:center}
+.chooser h2{font-weight:600;font-size:clamp(28px,4.5vw,38px);line-height:1.1;margin:6px 0 6px}
+.chooser .sub{margin:0 auto;color:var(--soft);max-width:52ch}
+.needs{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:20px 0 26px}
+.need{display:inline-flex;align-items:center;gap:8px;border:2.5px solid var(--frame);background:var(--panel);color:var(--ink);font:600 16px/1 Fredoka,sans-serif;padding:10px 16px 10px 12px;min-height:44px;border-radius:99px;cursor:pointer}
+.need .dot{width:14px;height:14px;border-radius:50%}
+.need small{font:600 13px Nunito,sans-serif;color:var(--soft)}
+.need[aria-pressed=true]{background:var(--frame);color:#fff;border-color:var(--frame)}.need[aria-pressed=true] small{color:#fff}
+.picks{display:flex;flex-wrap:wrap;justify-content:center;gap:18px 16px}
+.pick{flex:0 1 158px;background:none;border:0;padding:0;cursor:pointer;transition:transform .2s,opacity .2s;border-radius:16px}
+.pick img{width:100%;aspect-ratio:500/968;display:block;filter:drop-shadow(0 8px 10px rgba(47,74,28,.22))}
+.pick:hover{transform:translateY(-4px) rotate(-1deg)}
+.pick.dim{opacity:.3}
+@media(max-width:480px){.pick{flex-basis:calc(50% - 8px)}}
+.stage{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:clamp(24px,4vw,52px);align-items:start;max-width:980px;margin:6px auto 0}
+@media(max-width:780px){.stage{grid-template-columns:minmax(0,1fr)}}
+.scene{perspective:1500px;width:min(320px,84vw);margin:0 auto}
+.card{position:relative;width:100%;aspect-ratio:500/968;cursor:pointer;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,.7,.2,1);display:block;border-radius:18px}
+.card.flipped{transform:rotateY(180deg)}
+.card:focus-visible{outline:3px solid var(--orange);outline-offset:6px}
+@media(prefers-reduced-motion:reduce){.card{transition:none}}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.face>img{width:100%;height:100%;display:block;filter:drop-shadow(0 14px 16px rgba(47,74,28,.28))}
+.back{transform:rotateY(180deg);background:var(--cream);color:var(--cardInk);border:4px solid var(--olive);border-radius:18px;padding:34px 18px 56px;display:flex;overflow:visible;justify-content:center;flex-direction:column;align-items:center;text-align:center;box-shadow:0 18px 30px -16px rgba(47,74,28,.45);cursor:default}
+.back .num{position:absolute;top:-17px;left:50%;transform:translateX(-50%);background:var(--olive);color:#fff;font:600 18px/1 Fredoka,sans-serif;padding:7px 16px 8px;border-radius:99px}
+.back .rule{position:absolute;top:10px;left:14px;right:14px;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+.back .rule span{display:flex;align-items:center;gap:10px}
+.back .rule b{width:7px;height:7px;border-radius:50%;background:var(--orange)}.back .rule i{width:18px;height:4px;border-radius:4px;background:var(--leaf)}
+.back h3{font-weight:700;font-size:40px;line-height:1;margin:0 0 6px}
+.cat{display:inline-block;font:600 14px/1 Fredoka,sans-serif;color:#fff;padding:6px 12px;border-radius:99px;margin-bottom:22px}
+.lbl{font:600 16px/1 Fredoka,sans-serif;color:var(--olive);margin:2px 0 10px}
+.hop{width:100%;border:0;border-radius:16px;padding:13px 12px;margin:0 0 10px;cursor:pointer;color:#fff;text-align:center;font:inherit;min-height:44px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.15)}
+.hop b{display:block;font:600 23px/1.1 Fredoka,sans-serif}
+.hop span{font-size:13px;line-height:1.3;display:block;opacity:.95}
+.hop:hover{filter:brightness(1.06)}
+.feels{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+.feel{border:2px solid var(--olive);background:#fff;color:var(--cardInk);border-radius:14px;font:600 15px/1.1 Fredoka,sans-serif;padding:7px 6px;min-height:44px;cursor:pointer}
+.feel small{display:block;font:600 12px Nunito,sans-serif;margin-top:2px}
+.feel:hover{background:#f4f8e6}
+.hop:focus-visible,.feel:focus-visible,.btn:focus-visible,.pick:focus-visible,.need:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.sprig{position:absolute;bottom:8px;width:30px;height:38px}.sprig.l{left:8px}.sprig.r{right:8px;transform:scaleX(-1)}
+.back .spk{position:absolute;width:14px;fill:var(--sun)}
+.caption{text-align:center;margin-top:14px;min-height:3em}
+.arrived{margin:0;font-style:italic;color:var(--soft);font-size:15px}
+.hint{font:600 14px Fredoka,sans-serif;color:var(--olive)}
+.side{display:flex;flex-direction:column;gap:18px}
+.box{background:var(--panel);border:3px solid var(--frame);border-radius:20px;padding:18px 20px 20px}
+.side h3{font-weight:600;font-size:22px;margin:0 0 12px;color:var(--olive)}
+.trail{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chip{font:600 15px/1 Fredoka,sans-serif;color:#fff;padding:7px 12px;border-radius:99px}
+.trail i{color:var(--soft);font-style:normal}
+.note{margin:12px 0 0;color:var(--soft)}
+.btn{margin-top:14px;font:600 16px Fredoka,sans-serif;padding:11px 20px;min-height:44px;border-radius:99px;border:0;background:var(--olive);color:#fff;cursor:pointer;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+.steps{margin:0;padding-left:22px}.steps li{margin:3px 0}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:12px;font-size:15px;color:var(--soft)}
+.legend span{display:inline-flex;align-items:center;gap:6px}.legend b{width:12px;height:12px;border-radius:50%}
+footer{position:relative;margin-top:30px;background:var(--grass);color:#fff;text-align:center;font:600 16px Fredoka,sans-serif;padding:8px 16px 30px}
+footer svg{position:absolute;left:0;right:0;bottom:100%;width:100%;height:60px;display:block}
+footer .fl{display:inline-block;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px #f6b72c inset;vertical-align:-2px;margin:0 8px}
+</style>
+</head>
+<body>
+<header>
+ <svg class="sun" viewBox="0 0 80 80" aria-hidden="true"><g stroke="#f6b72c" stroke-width="5" stroke-linecap="round"><line x1="70.0" y1="40.0" x2="78.0" y2="40.0"/><line x1="61.2" y1="61.2" x2="66.9" y2="66.9"/><line x1="40.0" y1="70.0" x2="40.0" y2="78.0"/><line x1="18.8" y1="61.2" x2="13.2" y2="66.9"/><line x1="10.0" y1="40.0" x2="2.0" y2="40.1"/><line x1="18.7" y1="18.8" x2="13.1" y2="13.2"/><line x1="39.9" y1="10.0" x2="39.9" y2="2.0"/><line x1="61.2" y1="18.7" x2="66.8" y2="13.1"/></g><circle cx="40" cy="40" r="21" fill="#fbc93d" stroke="#f6b72c" stroke-width="3"/></svg>
+ <svg class="cloud c1" viewBox="0 0 120 64" aria-hidden="true"><path d="M25 58C10 58 4 46 10 37 6 24 22 16 33 22 38 8 60 4 70 18 82 8 102 16 100 32 112 34 116 50 104 56Z"/></svg>
+ <svg class="cloud c2" viewBox="0 0 120 64" aria-hidden="true"><path d="M25 58C10 58 4 46 10 37 6 24 22 16 33 22 38 8 60 4 70 18 82 8 102 16 100 32 112 34 116 50 104 56Z"/></svg>
+ <svg class="cloud c3" viewBox="0 0 120 64" aria-hidden="true"><path d="M25 58C10 58 4 46 10 37 6 24 22 16 33 22 38 8 60 4 70 18 82 8 102 16 100 32 112 34 116 50 104 56Z"/></svg>
+ <div class="inner">
+ <svg class="spark s1" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0-10C1-2 2-1 10 0 2 1 1 2 0 10-1 2-2 1-10 0-2-1-1-2 0-10Z"/></svg>
+ <svg class="spark s2" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0-10C1-2 2-1 10 0 2 1 1 2 0 10-1 2-2 1-10 0-2-1-1-2 0-10Z"/></svg>
+ <svg class="spark s3" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0-10C1-2 2-1 10 0 2 1 1 2 0 10-1 2-2 1-10 0-2-1-1-2 0-10Z"/></svg>
+ <svg class="spark s4" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0-10C1-2 2-1 10 0 2 1 1 2 0 10-1 2-2 1-10 0-2-1-1-2 0-10Z"/></svg>
+ <h1>Garden Hop</h1>
+ <p class="kids"><span>A therapy card game for kids</span>Play together with a counsellor or a grown-up you trust.</p>
+ </div>
+ <svg class="hills" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0 70C180 10 360 20 520 66S860 120 1040 60 1320 20 1440 50V140H0Z" fill="var(--hill1)"/>
+  <path d="M0 104C220 60 420 66 640 98S1060 130 1240 92 1400 78 1440 86V140H0Z" fill="var(--hill2)"/>
+  <path d="M0 128C300 112 560 116 760 126S1180 138 1440 122V140H0Z" fill="var(--bg)"/>
+ </svg>
+</header>
+<div class="wrap">
+
+<section class="chooser" id="chooser">
+ <h2>Where would you like to begin?</h2>
+ <p class="sub">Pick any card that speaks to you, or start with how you feel to see which cards fit.</p>
+ <div class="needs" id="needs"></div>
+ <div class="picks" id="picks"></div>
+</section>
+
+<section class="stage" id="stage" hidden>
+ <div class="scene">
+  <div class="card" id="card" role="button" tabindex="0" aria-label="Card, press to flip">
+   <div class="face front" id="front"></div>
+   <div class="face back" id="back"></div>
+  </div>
+  <div class="caption" id="caption"></div>
+ </div>
+ <div class="side">
+  <div class="box">
+   <h3>Your path</h3>
+   <div class="trail" id="trail"></div>
+   <p class="note" id="note"></p>
+   <button class="btn" id="restart">Choose a new start</button>
+  </div>
+  <div class="box">
+   <h3>How to play</h3>
+   <ol class="steps"><li>Choose where to begin.</li><li>Sit with the question on the front.</li><li>Tap the card to flip it.</li><li>Pick a next card, or the feeling that fits.</li><li>Pause after three or four cards.</li></ol>
+   <div class="legend"><span><b style="background:var(--g)"></b>Grounding</span><span><b style="background:var(--gr)"></b>Growth</span><span><b style="background:var(--a)"></b>Acceptance</span><span><b style="background:var(--r)"></b>Release</span></div>
+  </div>
+ </div>
+</section>
+</div>
+<footer><svg viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40C200 6 420 8 620 34S1020 60 1220 26 1400 14 1440 22V60H0Z" fill="var(--grass)"/></svg>Grounding<span class="fl"></span>Growth<span class="fl"></span>Acceptance<span class="fl"></span>Release</footer>
+<script>
+{
+// Each card's front picture. Paths point to the images folder beside this page.
+const IMAGES={
+ root:'images/root.webp',
+ grow:'images/grow.webp',
+ bloom:'images/bloom.webp',
+ gather:'images/gather.webp',
+ still:'images/still.webp',
+ light:'images/light.webp',
+ shade:'images/shade.webp',
+ release:'images/release.webp',
+ renew:'images/renew.webp',
+ flow:'images/flow.webp',
+ open:'images/open.webp',
+ decay:'images/decay.webp'
+};
+const CATS={Grounding:'var(--g)',Growth:'var(--gr)',Acceptance:'var(--a)',Release:'var(--r)'};
+const FEEL=[['Unsteady','Grounding'],['Restless','Growth'],['Tense','Acceptance'],['Heavy','Release']];
+const CARDS=[
+ {id:'root',n:'01',name:'Root',cat:'Grounding',p:'What supports me in this moment?',next:[['renew','What could grow from this?'],['gather','What else is already here?']]},
+ {id:'grow',n:'02',name:'Grow',cat:'Growth',p:'Where would I like to grow?',next:[['root','What will hold me as I grow?'],['open','What might I need to let in?']]},
+ {id:'bloom',n:'03',name:'Bloom',cat:'Growth',p:'What part of me is ready to be seen?',next:[['light','What am I ready to say out loud?'],['shade','What still needs protecting?']]},
+ {id:'gather',n:'04',name:'Gather',cat:'Acceptance',p:'What can I bring my attention back to?',next:[['root','Which of these steadies me?'],['grow','Which of these wants to grow?']]},
+ {id:'still',n:'05',name:'Still',cat:'Grounding',p:'What can I notice without changing?',next:[['flow','Does it want to move?'],['light','Does it want to be named?']]},
+ {id:'light',n:'06',name:'Light',cat:'Release',p:'What am I ready to acknowledge?',next:[['shade','Can I meet it gently?'],['open','How does seeing it change my view?']]},
+ {id:'shade',n:'07',name:'Shade',cat:'Grounding',p:'What needs kindness rather than scrutiny?',next:[['decay','Shelter it, or let it compost?'],['bloom','Is this tender part ready to be seen?']]},
+ {id:'release',n:'08',name:'Release',cat:'Release',p:'What can I set down for now?',next:[['flow','What moves more easily without it?'],['renew','What has space now?']]},
+ {id:'renew',n:'09',name:'Renew',cat:'Growth',p:'What small possibility remains?',next:[['gather','What do I already have to tend it?'],['decay','What made room for it?']]},
+ {id:'flow',n:'10',name:'Flow',cat:'Acceptance',p:'What can I stop forcing?',next:[['still','What if I just watched it?'],['release','Can I set it down entirely?']]},
+ {id:'open',n:'11',name:'Open',cat:'Acceptance',p:'What perspective could I let in?',next:[['light','What does it show me?'],['bloom','What opens in me because of it?']]},
+ {id:'decay',n:'12',name:'Decay',cat:'Release',p:'What has run its course?',next:[['root','What might it nourish?'],['renew',"What's sprouting where it was?"]]}];
+const byId=Object.fromEntries(CARDS.map(c=>[c.id,c]));
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const $=id=>document.getElementById(id);
+const SPK='<path d="M0-10C1-2 2-1 10 0 2 1 1 2 0 10-1 2-2 1-10 0-2-1-1-2 0-10Z"/>';
+const SPRIG='<path d="M14 38C14 26 12 16 6 8" stroke="#7fb13c" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M13 26C6 26 2 21 2 16c6 0 10 4 11 10zM12 18c6-1 11-6 11-12-6 1-10 6-11 12zM14 32c6-1 12-4 14-10-7 0-12 4-14 10z" fill="#7fb13c"/>';
+const cardEl=$('card');
+let path=[],cur=null,need=null;
+
+function feelsHTML(){return FEEL.map(([f,c])=>`<button class="feel" data-feel="${c}">${f}<small style="color:${CATS[c]}">${c}</small></button>`).join('')}
+function show(id,via){
+ cur=byId[id];path.push(id);
+ $('chooser').hidden=true;$('stage').hidden=false;
+ cardEl.classList.remove('flipped');
+ $('front').innerHTML=`<img src="${esc(IMAGES[id])}" alt="${cur.n} ${cur.name}: ${esc(cur.p)}">`;
+ $('back').innerHTML=`<div class="num">${cur.n}</div><div class="rule" aria-hidden="true"><span><b></b><i></i></span><span><i></i><b></b></span></div>
+  <svg class="spk" style="left:22px;top:52px" viewBox="-10 -10 20 20" aria-hidden="true">${SPK}</svg><svg class="spk" style="right:24px;top:70px;width:10px;fill:#ec8628" viewBox="-10 -10 20 20" aria-hidden="true">${SPK}</svg>
+  <h3>${cur.name}</h3><span class="cat" style="background:${CATS[cur.cat]}">${cur.cat}</span>
+  <div class="lbl">Hop to</div>
+  ${cur.next.map(([nid,q])=>{const n=byId[nid];return `<button class="hop" data-go="${nid}" data-q="${esc(q)}" style="background:${CATS[n.cat]}"><b>${n.name}</b><span>${esc(q)}</span></button>`}).join('')}
+  <div class="lbl" style="margin-top:14px">or go by feeling</div>
+  <div class="feels">${feelsHTML()}</div>
+  <svg class="sprig l" viewBox="0 0 30 40" aria-hidden="true">${SPRIG}</svg><svg class="sprig r" viewBox="0 0 30 40" aria-hidden="true">${SPRIG}</svg>`;
+ $('caption').innerHTML=`${via?`<p class="arrived">Arriving with: ${esc(via)}</p>`:''}<div class="hint">Tap the card to flip it</div>`;
+ cardEl.setAttribute('aria-label',`${cur.name} card: ${cur.p} Press to flip`);
+ render();
+}
+function render(){
+ $('trail').innerHTML=path.length?path.map((id,i)=>`${i?'<i>→</i>':''}<span class="chip" style="background:${CATS[byId[id].cat]}">${byId[id].name}</span>`).join(''):'';
+ const seen=path.slice(0,-1).map(id=>byId[id].cat);
+ let note='';
+ if(path.length>=4)note=`You've walked ${path.length} cards. A good place to pause.`;
+ else if(path.length>1&&seen.includes(cur.cat))note=`You're back in ${cur.cat}. You could close here.`;
+ $('note').textContent=note;
+}
+function renderChooser(){
+ $('needs').innerHTML=FEEL.map(([f,c])=>`<button class="need" data-need="${c}" aria-pressed="${need===c}"><span class="dot" style="background:${CATS[c]}"></span>${f}<small>${c}</small></button>`).join('')+(need?`<button class="need" data-need="">Show all</button>`:'');
+ const order=need?[...CARDS].sort((a,b)=>(b.cat===need)-(a.cat===need)):CARDS;
+ $('picks').innerHTML=order.map(c=>`<button class="pick${need&&c.cat!==need?' dim':''}" data-pick="${c.id}"><img src="${esc(IMAGES[c.id])}" alt="${c.n} ${c.name}: ${esc(c.p)}"></button>`).join('');
+}
+function hopFeel(cat){
+ const pool=CARDS.filter(c=>c.cat===cat&&c.id!==cur.id);
+ if(pool.length===1){show(pool[0].id,`a pull toward ${cat}`);return}
+ cardEl.querySelector('.feels').innerHTML=pool.map(c=>`<button class="hop" data-go="${c.id}" data-q="a pull toward ${cat}" style="background:${CATS[c.cat]};margin:0;padding:9px 6px;grid-column:1/-1"><b style="font-size:19px">${c.name}</b></button>`).join('')+`<button class="feel" data-refeel style="grid-column:1/-1">Other feelings</button>`;
+}
+function startOver(){path=[];cur=null;need=null;$('stage').hidden=true;$('chooser').hidden=false;renderChooser();render();scrollTo({top:0})}
+cardEl.addEventListener('click',e=>{
+ const hop=e.target.closest('[data-go]'),feel=e.target.closest('[data-feel],[data-refeel]');
+ if(hop){show(hop.dataset.go,hop.dataset.q);return}
+ if(feel&&feel.hasAttribute('data-refeel')){cardEl.querySelector('.feels').innerHTML=feelsHTML();return}
+ if(feel){hopFeel(feel.dataset.feel);return}
+ if(!cardEl.classList.contains('flipped'))cardEl.classList.add('flipped');
+});
+cardEl.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target===cardEl){e.preventDefault();cardEl.classList.toggle('flipped')}});
+$('needs').addEventListener('click',e=>{const b=e.target.closest('[data-need]');if(b){need=b.dataset.need||null;renderChooser()}});
+$('picks').addEventListener('click',e=>{const b=e.target.closest('[data-pick]');if(b)show(b.dataset.pick)});
+$('restart').addEventListener('click',startOver);
+startOver();
+}
+</script>
+</body>
+</html>
